@@ -1,0 +1,228 @@
+================================================================================
+           AIRMIND AI - COMPLETE PROJECT STRUCTURE & FILE PLACEMENT
+================================================================================
+
+ROOT DIRECTORY:
+airmind-ai/
+├── backend/                    # FastAPI Backend
+│   ├── app/
+│   │   ├── __init__.py        # Python package marker
+│   │   ├── main.py            # FastAPI entry point
+│   │   ├── database.py        # SQLAlchemy setup
+│   │   ├── models.py          # ORM models
+│   │   ├── schemas.py         # Pydantic schemas
+│   │   │
+│   │   ├── routers/           # API endpoint routers
+│   │   │   ├── __init__.py    # Router package marker
+│   │   │   ├── cities.py      # City management endpoints
+│   │   │   ├── aqi.py         # AQI reading endpoints
+│   │   │   ├── attribution.py # Pollution source endpoints
+│   │   │   ├── enforcement.py # Violation management endpoints
+│   │   │   ├── citizen.py     # Citizen advisory endpoints
+│   │   │   └── simulator.py   # Policy simulation endpoints
+│   │   │
+│   │   ├── engines/           # Business logic engines
+│   │   │   ├── simulator_engine.py     # AQI impact simulation
+│   │   │   ├── attribution_engine.py   # Source attribution logic
+│   │   │   └── forecasting.py          # AQI forecasting
+│   │   │
+│   │   └── data/              # Database utilities
+│   │       ├── mock_datasets.py        # Mock data for demo
+│   │       └── seed_db.py              # Database initialization
+│   │
+│   ├── requirements.txt        # Python dependencies
+│   ├── .env.example           # Environment template
+│   ├── render.yaml            # Render deployment config
+│   └── airmind.db             # SQLite database (auto-created)
+│
+├── frontend/                   # React Frontend
+│   ├── src/
+│   │   ├── components/        # Reusable React components
+│   │   │   ├── MapView.jsx              # Leaflet map wrapper
+│   │   │   ├── GridHeatmapLayer.jsx     # AQI heatmap overlay
+│   │   │   ├── SensorMarkers.jsx        # Sensor network markers
+│   │   │   ├── EnforcementTable.jsx     # Violation table
+│   │   │   ├── HealthAdvisoryCard.jsx   # Health guidance
+│   │   │   ├── RouteRiskWidget.jsx      # Route planner
+│   │   │   └── PriorityBadge.jsx        # Risk indicators
+│   │   │
+│   │   ├── utils/
+│   │   │   └── aqiUtils.js              # AQI utility functions
+│   │   │
+│   │   ├── App.jsx            # Root application component
+│   │   ├── main.jsx           # React entry point
+│   │   └── index.css          # Global styles
+│   │
+│   ├── public/                # Static assets
+│   │   └── vite.svg           # Vite logo
+│   │
+│   ├── index.html             # HTML entry point for Vite
+│   ├── package.json           # Node.js dependencies
+│   ├── vite.config.js         # Vite build configuration
+│   ├── tailwind.config.js     # Tailwind CSS configuration
+│   ├── .env.example           # Environment template
+│   └── vercel.json            # Vercel deployment config
+│
+├── README.md                   # Project documentation
+├── .gitignore                  # Git ignore rules
+└── LICENSE                     # MIT License
+
+================================================================================
+                    FILE PLACEMENT CHECKLIST
+================================================================================
+
+BACKEND FILES:
+✓ backend/app/__init__.py                    (to be created)
+✓ backend/app/main.py                        (generated: main.py)
+✓ backend/app/database.py                    (provided in documents)
+✓ backend/app/models.py                      (provided in documents)
+✓ backend/app/schemas.py                     (provided in documents)
+✓ backend/app/routers/__init__.py            (generated: routers_init.py → rename to __init__.py)
+✓ backend/app/routers/cities.py              (provided: cities_py.py → rename)
+✓ backend/app/routers/aqi.py                 (provided: aqi_py.py → rename)
+✓ backend/app/routers/attribution.py         (provided: attribution_py.py → rename)
+✓ backend/app/routers/enforcement.py         (provided: enforcement_py.py → rename + FIX)
+✓ backend/app/routers/citizen.py             (provided: citizen_py.py → rename)
+✓ backend/app/routers/simulator.py           (provided: simulator_py.py → rename)
+✓ backend/app/engines/simulator_engine.py    (provided: simulator_engine_py.py → rename)
+✓ backend/app/engines/attribution_engine.py  (provided: attribution_engine_py.py → rename)
+✓ backend/app/engines/forecasting.py         (provided: forecasting_py.py → rename)
+✓ backend/app/data/mock_datasets.py          (generated)
+✓ backend/app/data/seed_db.py               (generated + path fixes needed)
+✓ backend/requirements.txt                   (generated)
+✓ backend/.env.example                       (to be created)
+✓ backend/render.yaml                        (generated)
+
+FRONTEND FILES:
+✓ frontend/src/components/MapView.jsx        (provided)
+✓ frontend/src/components/GridHeatmapLayer.jsx (provided)
+✓ frontend/src/components/SensorMarkers.jsx  (provided)
+✓ frontend/src/components/EnforcementTable.jsx (provided)
+✓ frontend/src/components/HealthAdvisoryCard.jsx (provided)
+✓ frontend/src/components/RouteRiskWidget.jsx (provided)
+✓ frontend/src/components/PriorityBadge.jsx  (provided)
+✓ frontend/src/utils/aqiUtils.js            (generated)
+✓ frontend/src/App.jsx                       (generated)
+✓ frontend/src/main.jsx                      (generated)
+✓ frontend/src/index.css                     (generated)
+✓ frontend/index.html                        (generated)
+✓ frontend/package.json                      (generated)
+✓ frontend/vite.config.js                    (generated)
+✓ frontend/tailwind.config.js                (generated)
+✓ frontend/.env.example                      (to be created)
+✓ frontend/vercel.json                       (generated)
+
+DOCUMENTATION:
+✓ README.md                                  (generated)
+✓ AUDIT_REPORT.txt                          (generated)
+
+================================================================================
+                        FILE RENAMING INSTRUCTIONS
+================================================================================
+
+The following files have incorrect names in the documents (duplicate .py):
+Replace these filenames:
+
+1. simulator_engine_py.py   →  backend/app/engines/simulator_engine.py
+2. attribution_engine_py.py →  backend/app/engines/attribution_engine.py
+3. forecasting_py.py        →  backend/app/engines/forecasting.py
+4. simulator_py.py          →  backend/app/routers/simulator.py
+5. citizen_py.py            →  backend/app/routers/citizen.py
+6. enforcement_py.py        →  backend/app/routers/enforcement.py
+7. attribution_py.py        →  backend/app/routers/attribution.py
+8. aqi_py.py                →  backend/app/routers/aqi.py
+9. cities_py.py             →  backend/app/routers/cities.py
+
+Plus add this fix:
+6. In enforcement_py.py (→ enforcement.py):
+   Change line with "station_lng" to "location_lng" (see FIX_enforcement_py.txt)
+
+================================================================================
+                    ENVIRONMENT FILES TO CREATE
+================================================================================
+
+1. backend/.env.example:
+---
+DATABASE_URL=sqlite:///./airmind.db
+ENVIRONMENT=development
+LOG_LEVEL=debug
+CORS_ORIGINS=["http://localhost:5173","http://localhost:3000"]
+---
+
+2. frontend/.env.example:
+---
+VITE_API_URL=http://localhost:8000/api
+VITE_APP_NAME=AIRMIND AI
+---
+
+================================================================================
+                    INSTALLATION SEQUENCE
+================================================================================
+
+BACKEND SETUP:
+1. mkdir -p backend/app/{routers,engines,data}
+2. Copy all Python files to correct locations
+3. Rename files (remove duplicate _py.py)
+4. Apply fix to enforcement.py
+5. Create backend/.env from backend/.env.example
+6. cd backend && pip install -r requirements.txt
+7. python -m app.data.seed_db
+8. uvicorn app.main:app --reload
+
+FRONTEND SETUP:
+1. mkdir -p frontend/src/{components,utils}
+2. Copy all React files to correct locations
+3. Create frontend/.env from frontend/.env.example
+4. cd frontend && npm install
+5. npm run dev
+
+================================================================================
+                        DIRECTORY CREATION COMMANDS
+================================================================================
+
+# Backend structure
+mkdir -p backend/app/{routers,engines,data}
+
+# Frontend structure
+mkdir -p frontend/src/{components,utils,pages}
+mkdir -p frontend/public
+
+# Create placeholder directories
+touch backend/app/__init__.py
+touch backend/app/routers/__init__.py
+touch frontend/src/.gitkeep
+
+================================================================================
+                    DATABASE LOCATION
+================================================================================
+
+SQLite database will be created at:
+  backend/airmind.db
+
+To change location, update:
+  DATABASE_URL in backend/.env
+  Example: DATABASE_URL=sqlite:////absolute/path/to/airmind.db
+
+================================================================================
+                    STARTUP VERIFICATION
+================================================================================
+
+After setup, verify with:
+
+Backend:
+$ cd backend
+$ uvicorn app.main:app --reload
+Expected: "Uvicorn running on http://127.0.0.1:8000"
+Check: http://localhost:8000/docs (should show Swagger UI)
+
+Frontend:
+$ cd frontend
+$ npm run dev
+Expected: "VITE v5.x.x  ready in XXX ms"
+Check: http://localhost:5173 (should show AIRMIND AI dashboard)
+
+Database:
+$ python -m app.data.seed_db
+Expected: "✅ Database seeding completed successfully!"
+
+================================================================================

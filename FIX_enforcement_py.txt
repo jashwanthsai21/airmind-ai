@@ -1,0 +1,41 @@
+"""
+FIX: enforcement.py - Field Naming Correction
+
+ISSUE: In MOCK_VIOLATIONS list, one entry has "station_lng" instead of "location_lng"
+
+Line to find in original file:
+    {"location": "Peenya Industrial Area",
+     "location_lat": 13.0340,
+     "station_lng": 77.5544,  <- WRONG (should be "location_lng")
+
+CORRECTION: Change line to:
+     "location_lng": 77.5544,  <- CORRECT
+
+Location: MOCK_VIOLATIONS in enforcement.py
+Line number: Around line 35 in the "bangalore" violations section
+"""
+
+# CORRECTED MOCK_VIOLATIONS entry:
+MOCK_VIOLATIONS_FIXED = [
+    {
+        "location": "Peenya Industrial Area",
+        "location_lat": 13.0340,
+        "location_lng": 77.5544,  # FIXED: was "station_lng"
+        "violation_type": "Industrial",
+        "priority": "High",
+        "risk_score": 82,
+        "recommended_action": "Factory inspection for hazardous emissions",
+        "inspector": "Bangalore KSPCB Team",
+        "status": "Pending",
+        "aqi_impact": 14,
+    },
+    # ... rest of violations
+]
+
+# COMPLETE ENFORCEMENT.PY PATCH
+"""
+Replace line 35 in enforcement.py router file:
+    "station_lng": 77.5544,
+with:
+    "location_lng": 77.5544,
+"""

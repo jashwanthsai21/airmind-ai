@@ -1,0 +1,53 @@
+================================================================================
+                     BACKEND/.ENV.EXAMPLE
+================================================================================
+
+# Database Configuration
+DATABASE_URL=sqlite:///./airmind.db
+
+# Application Environment
+ENVIRONMENT=development
+LOG_LEVEL=debug
+
+# CORS Configuration (for frontend communication)
+CORS_ORIGINS=["http://localhost:5173","http://localhost:3000","http://localhost:8000"]
+
+# Optional: For production deployment
+# DATABASE_URL=postgresql://user:password@localhost/airmind
+# ENVIRONMENT=production
+# LOG_LEVEL=info
+
+================================================================================
+                     FRONTEND/.ENV.EXAMPLE
+================================================================================
+
+# API Configuration
+VITE_API_URL=http://localhost:8000/api
+
+# Application Configuration
+VITE_APP_NAME=AIRMIND AI
+VITE_APP_VERSION=1.0.0
+
+# Optional: For Leaflet maps (if using external provider)
+# VITE_MAP_TOKEN=your_token_here
+
+# Optional: For production
+# VITE_API_URL=https://api.airmind.ai/api
+
+================================================================================
+                   HOW TO USE THESE TEMPLATES
+================================================================================
+
+1. Backend:
+   cd backend
+   cp .env.example .env
+   # Edit .env with your actual values
+
+2. Frontend:
+   cd frontend
+   cp .env.example .env.local
+   # Edit .env.local with your actual values
+
+Note: .env files should NEVER be committed to Git (add to .gitignore)
+
+================================================================================

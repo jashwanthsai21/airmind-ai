@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: airmind-backend
+    env: python
+    plan: free
+    runtime: python-3.11
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:///./airmind.db
+      - key: ENVIRONMENT
+        value: production
+      - key: LOG_LEVEL
+        value: info
+
+  - type: pserv
+    name: airmind-db
+    plan: free
+    runtime: sqlite
+    autoDeploy: true
+
+envVars:
+  - key: PYTHON_VERSION
+    value: 3.11.6
+  - key: PIP_INSTALL_TIMEOUT
+    value: 900
